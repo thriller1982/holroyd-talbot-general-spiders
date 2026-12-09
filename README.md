@@ -25,3 +25,7 @@ On Windows with PowerShell 7 and Lean 4.14.0, use the project verifier with the 
 对任意正臂长的有限蜘蛛树，在完整非严格秩区间 \(1\le r\le\lfloor\mu(T)/2\rfloor\) 内，任意两两相交的独立 \(r\) 元集族都不超过指定叶星。若有奇数臂，取最短奇臂的叶；若全偶，取最长臂的叶。最优叶的排序归功于前人，本文证明的是任意相交族的上界。本项目不主张严格唯一性、一般树或超界秩的结论。
 
 Code: MIT. Paper and documentation: CC BY 4.0. AI-assisted exploration, formalization, and editing are disclosed in the manuscripts.
+
+## Citation
+
+thriller1982 (2026), version 1.0.0. [Zenodo DOI 10.5281/zenodo.24993414](https://doi.org/10.5281/zenodo.24993414) · [Frozen GitHub release](https://github.com/thriller1982/holroyd-talbot-general-spiders/releases/tag/v1.0.0)
