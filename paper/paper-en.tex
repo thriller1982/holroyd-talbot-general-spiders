@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\orcidurl}{\href{https://orcid.org/0009-0005-9968-512X}{0009-0005-9968-512X}}
+\newcommand{\licurl}{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\author{thriller1982 \quad ORCID: \orcidurl}
+\date{}
+
+\title{The Holroyd--Talbot star bound for spiders of arbitrary arm lengths}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(T\) be a tree obtained by identifying one endpoint of each of finitely many paths of arbitrary positive edge lengths. If \(1\le r\le\lfloor\mu(T)/2\rfloor\), where \(\mu(T)\) is the smallest size of a maximal independent set, then every intersecting family of independent \(r\)-sets has size at most that of the star at a leaf of a shortest odd arm, or of a longest arm if all arms have even length. We use a common weighted projection for sets containing and omitting the centre. We erase its labels by counting replacement objects and comparing residual path coefficients, allowing the two centre states to be counted together even when arm lengths differ.
+\end{abstract}
+\noindent\textbf{Keywords:} spider tree, independent set, intersecting family, Holroyd--Talbot conjecture, weighted compression.
+
+\section*{Introduction}
+The Holroyd--Talbot conjecture asks for a largest intersecting family of independent \(r\)-sets that is a star in the range \(2r\le\mu(T)\)~\cite{HT}. Hurlbert and Kamat determined the largest star of a spider by comparing centres and ordering the leaf stars~\cite[Theorems~2.1--2.3]{HK}. Comparing vertex stars, however, does not bound an intersecting family with no common vertex. Previous bounds for such families include the depth-two case, the case of one short arm with at least \(2r\) leaves~\cite{FJT,GMMP}, and a sufficient small-rank condition for spiders of any shape~\cite[Theorem~7]{FH}. The equal-arm and mixed three-/four-edge cases also have separate proofs~\cite{Uniform,Mixed}.
+
+Our contribution is an upper bound over \emph{all} intersecting families on spiders with arbitrary positive arm lengths, in the full non-strict Holroyd--Talbot interval. The leaf chosen is consistent with the earlier ordering of Hurlbert and Kamat. We give its coefficientwise comparison because it is needed before all but one leaf labels can be discarded. The result addresses the first question of~\cite[Section~6, Problem~1(d)]{Survey} in the non-strict conjecture range. We do not classify all extremizers, make a claim at every rank up to the independence number, or establish the separate equivalence with disjoint unions of paths.
+
+\medskip
+\noindent\textbf{Theorem.}
+Let \(m\ge1\) and let \(T\) be formed by joining one endpoint of \(m\) paths of positive integer edge lengths \(\ell_1,\ldots,\ell_m\) at a common centre \(o\). Let \(\mu(T)\) be the smallest cardinality of a maximal independent set. Write \(\mathcal I_r(T;v)\) for the independent \(r\)-sets that contain \(v\). If \(1\le r\le\lfloor\mu(T)/2\rfloor\), every pairwise-intersecting family \(\mathcal F\) of independent \(r\)-sets satisfies
+\[
+  |\mathcal F|\le|\mathcal I_r(T;z)|=\max_{v\in V(T)}|\mathcal I_r(T;v)|.
+\]
+Here \(z\) may be the leaf of any shortest odd arm if an odd arm exists, and the leaf of any longest arm otherwise.
+
+The noncentral vertices of arm \(i\) are \(x_{i,1},\ldots,x_{i,\ell_i}\), in order from \(o\), with \(z_i=x_{i,\ell_i}\). The convention includes one or two arms, in which case \(T\) is a path. We may assume \(r\ge2\): an intersecting family of singletons has at most one member, and every vertex is the centre of a one-member star at rank one.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=0.8cm,every node/.style={font=\small}]
+\draw[thick] (0,0)--(1.7,1.3)--(3.0,1.3)--(4.3,1.3)--(5.6,1.3)--(6.9,1.3);
+\draw[thick] (0,0)--(1.7,0)--(3.0,0);
+\draw[thick] (0,0)--(1.7,-1.3);
+\foreach \x in {1.7,3,4.3,5.6,6.9}{\fill (\x,1.3) circle (1.7pt);}
+\foreach \x in {1.7,3}{\fill (\x,0) circle (1.7pt);}
+\fill (1.7,-1.3) circle (1.7pt);
+\fill (0,0) circle (2.1pt) node[left] {$o$};
+\node[above] at (1.7,1.3) {$x_{1,1}$};
+\node[above] at (3,1.3) {$x_{1,2}$};
+\node[above] at (4.3,1.3) {$x_{1,3}$};
+\node[above] at (5.6,1.3) {$x_{1,4}$};
+\node[above] at (6.9,1.3) {$z_1$};
+\node[right] at (3,0) {$z_2$};
+\node[right] at (1.7,-1.3) {$z_3$};
+\end{tikzpicture}
+\end{center}
+
+\noindent A spider with arm lengths \(5,2,1\). On a long arm the left label is attached to the first or second site according to the centre state; the leaf label always names the same vertex.
+
+\section{Rank conditions and addable vertices}
+
+A maximal independent set is precisely an independent dominating set: an undominated vertex can be added, and conversely. Let \(P_n\) denote a path on \(n\) vertices, including the empty graph \(P_0\). Its minimum independent dominating size is \(\lceil n/3\rceil\). A selected vertex dominates at most three vertices. For the reverse inequality, split the path from one end into blocks of three and a tail of at most two vertices, take the middle vertex of each complete block, and take the last vertex of a nonempty tail. On a nonempty path, if the first vertex is required, the minimum is \(1+\lceil\max(0,n-2)/3\rceil\), because the first vertex and its existing neighbour can be deleted after it is chosen. This exceeds \(\lceil n/3\rceil\) by one exactly when \(3\mid n\).
+
+Put
+\[
+ U=\sum_i\left\lceil\frac{\ell_i-1}{3}\right\rceil,\qquad
+ L=\sum_i\left(\ell_i-\left\lfloor\frac{\ell_i}{3}\right\rfloor\right)
+   =2U+\#\{i:\ell_i\equiv1\pmod3\}.
+\]
+An independent dominating set containing \(o\) has minimum size \(1+U\), since \(o\) dominates the first site of each arm. Without \(o\), each arm has to be dominated separately and \(o\) must be dominated by a first site; thus the minimum is
+\(\sum_i\lceil\ell_i/3\rceil+\min_i\mathbf 1_{3\mid\ell_i}\).
+The equality for \(L\) follows on the three residue classes modulo three. In particular \(\mu(T)\le U+1\), and \(\mu(T)=U\) if no length is \(1\bmod3\) but some length is \(2\bmod3\). Consequently \(2r\le\mu(T)\) implies
+\begin{equation}
+ L\ge4r-2,\qquad
+ L\ge4r-1\quad\text{unless all arm lengths are divisible by three}.
+ \label{eq:capacity}
+\end{equation}
+
+Write \(G=T-o=\bigsqcup_iP_{\ell_i}\). A vertex is \emph{addable} to an independent set \(D\) if it is outside \(D\) and has no neighbour in \(D\). In a path of \(n\) vertices the closed neighbourhood of \(d\) vertices covers at most
+\(\min(n,3d)\le2d+\lfloor n/3\rfloor\); the latter bound follows by separating \(d\le\lfloor n/3\rfloor\) from \(d>\lfloor n/3\rfloor\). Summing over the arms gives at least
+\begin{equation}
+ L-2|D|
+ \label{eq:addable}
+\end{equation}
+addable vertices. If all lengths are divisible by three and a vertex \(y\) is known to be addable, the bound in~\eqref{eq:addable} improves by one. Indeed, on its \(3t\)-vertex arm, if \(d<t\) then \(3t-3d\ge 2t-2d+1\); if \(d\ge t\), the local bound \(2t-2d\) is nonpositive while \(y\) is addable.
+
+\section{Weighted traces and an erasure criterion}
+
+An object is an independent \(r\)-set in \(T\). A projection assigns a set of labels to each object, called its \emph{trace}. Its weight \(W(P)\) is the number of objects of trace exactly \(P\), called completions of \(P\); the weight of a trace family is the sum of its individual weights. We require every two traces to intersect, including a trace with itself. No empty trace can belong to such a family. When an intersecting object family projects to an intersecting trace family, its size is at most that trace family's weight. A maximum-weight trace family can always be chosen among traces of positive weight.
+
+For distinct labels \(y,b\), abbreviate \((P\setminus\{y\})\cup\{b\}\) to \(P-y+b\). Given an intersecting trace family, simultaneously replace each trace \(P\) containing \(y\) but not \(b\) by \(P-y+b\), unless the image is already in the old family. Suppose every such image has positive weight at least that of its source. The replacements are injective and increase or preserve weight. Any two moved images share \(b\). If a moved image \(P-y+b\) and a retained \(R\) are disjoint, then \(P\cap R=\{y\}\) and \(R\) lacks \(b\). The retention rule places \(R-y+b\) in the old family, disjoint from \(P\), which is impossible. The same operation on independent sets preserves cardinality and intersection provided the replacements are valid independent sets.
+
+To erase \(y\), suppose first that such a nondecreasing replacement \(y\to b\) exists. Choose a maximum-weight intersecting trace family \(\mathcal H\) with as few traces containing \(y\) as possible. Every eligible replacement is now already present: applying the compression otherwise preserves maximum weight and reduces that number. Thus \(\{y\}\notin\mathcal H\), because its image \(\{b\}\) would be disjoint from it. On traces in \(\mathcal H\) containing \(y\), make a graph by joining distinct \(P,R\) exactly when \(P\cap R=\{y\}\). The graph is bipartite, with the sides distinguished by membership in \(b\). An edge cannot have both ends containing \(b\); if neither contains \(b\), then the present trace \(P-y+b\) is disjoint from \(R\).
+
+In a nontrivial connected component let \(X\) be the side of greater or equal weight and \(Y\) the other. For each \(P\in X\) fix a neighbour \(R\). Suppose we can produce at least \(W(X)\) distinct objects, each assigned to a source \(P\in X\), such that its trace \(S\) satisfies
+\begin{equation}
+ y\notin S,\qquad P\setminus\{y\}\subseteq S,\qquad S\cap R=\varnothing .
+ \label{eq:replacement}
+\end{equation}
+Each such trace is new, since it is disjoint from an old trace \(R\). Delete \(Y\) and insert the new traces, counting their full weights. Two new traces intersect because the corresponding source traces on the same side have a common label besides \(y\); this remains true when the source traces agree, since no source is the singleton \(\{y\}\). If a retained old trace avoids \(y\), it meets the source away from \(y\). If it contains \(y\) and meets \(P\) only in \(y\), it is a neighbour of \(P\) in the component and was deleted. Hence all retained and inserted traces intersect. The total new weight is at least the number of distinct new objects, and therefore at least \(W(Y)\). This contradicts the minimizing choice of \(\mathcal H\), as a nonempty side of \(y\)-traces was deleted.
+
+If this exclusion works in every nontrivial component, no two traces in \(\mathcal H\) meet only at \(y\), including comparison with the same trace. Erasing \(y\) then preserves intersection. Upon coarsening the projection, the weights of merged traces count at least the original completions associated with them; the maximum weight cannot decrease. To establish the requisite count of new objects, we will assign nonnegative weights to individual source-to-target transformations. If each old completion assigned to \(X\) sends total weight at least one, and each target object receives at most one, summing over transformations by source and by target gives at least \(W(X)\) distinct targets.
+
+\section{A common projection and removal of the centre}
+
+For \(\ell_i\ge3\), keep endpoint labels \(a_i,z_i\). Without \(o\), the label \(a_i\) represents \(x_{i,1}\); with \(o\), it represents \(x_{i,2}\). The label \(z_i\) always represents the actual leaf. Arms of lengths one and two have only a leaf label. In constructing this projection, keep temporarily the centre label and the actual vertex labels \(x_{i,3},\ldots,x_{i,\ell_i-2}\) on arms of length at least five.
+Starting with an intersecting family of independent \(r\)-sets, on each arm of length two or at least four compress the vertex immediately before the leaf toward the leaf, using the independent-set compression above. Such a replacement is valid because the leaf's only neighbour is the point being removed. Each moved set gains a leaf, so the sum of the numbers of leaves in family members strictly increases whenever a move occurs. Repeat until all these compressions are stable, then erase those pre-leaf labels. If two projected traces were disjoint, replace in the first member each of the erased pre-leaf points shared with the second by the corresponding leaf. At every step the family already contains the new member by stability; the second member lacks each inserted leaf because it contains its neighbour. After all replacements the members are disjoint, a contradiction.
+
+Next process each arm of length at least three. In members without \(o\), compress \(x_{i,2}\) into \(x_{i,1}\). In these members, the only possible obstruction to adding the first site is the second site, which is being removed. Update the projection by erasing the second site from members not containing \(o\) and by renaming it to \(a_i\) in members that do contain \(o\). The first site in members without \(o\) now has label \(a_i\). If two updated traces are disjoint, their source traces could have shared only the old second-site label: every other shared label survives, and any source second site in a moved member becomes the left label. Both sources containing \(o\) would still share the centre; two moved members, or a moved and a centred source sharing the old second site, would now share \(a_i\). Thus at least one source avoids the centre and kept the second site rather than moving. Its replacement was already in the old family. The other source contained the second site and lacked the actual first site. The replacement therefore has old trace disjoint from that other source trace, a contradiction. This argument also forbids an empty updated trace arising from comparison with itself. Each step retains the same number of family members, and after the steps the stated projection admits an intersecting trace family of at least the original size in weight.
+
+From now on count completions among \emph{all} independent \(r\)-sets. Fix any arm, and use its \(a_i\) for the replacement target of the centre label if \(\ell_i\ge3\); otherwise use \(z_i\). For any completion containing \(o\) and lacking the target label, delete \(o\), move every selected second point on an arm of length at least three to its actual first site, and add the actual point now corresponding to the target label. A first site is adjacent only to \(o\) and the second site of its own arm. The image has neither of these neighbours at a first site used in the transformation. A target on a two-edge arm is the leaf; its first-site neighbour was prohibited by \(o\) in the source and has not been introduced. A target on a one-edge arm is also available upon deleting \(o\). The resulting object has exactly the desired replacement trace. For a fixed source trace the operation is reversible: remove the known inserted point, move the first sites on the long arms back to second sites, and restore \(o\). Thus this label replacement does not decrease weight.
+
+We apply the criterion of Section~2 to \(y=o\). For each source completion on the heavy side, delete \(o\) and move the long-arm second sites to first sites as above, leaving an independent \((r-1)\)-set \(D\) in \(G\) which preserves all surviving labels. By~\eqref{eq:capacity} and~\eqref{eq:addable}, at least \(2r\) sites are addable. To avoid the designated neighbour \(R\), forbid the sites carrying its at most \(r-1\) noncentral labels; there is at most one actual site for each such label in the target state. This gives at least \(r+1\) choices for the inserted vertex. A target has at most \(r\) preimages, since specifying which of its \(r\) vertices was inserted uniquely identifies the source by reversing the transformation. Each transformation receives weight \(1/r\), so the count required in~\eqref{eq:replacement} holds. The centre label may therefore be erased. Both centre states continue to contribute their full weights to the new trace counts.
+
+\section{Erasing the interior labels}
+
+Process arms of length \(\ell_i\ge5\) in any order, and within one arm erase \(y=x_{i,j}\) in increasing order for \(j=3,\ldots,\ell_i-2\). Temporarily suppress the arm index and write \(a=a_i\), \(w=x_{i,j-1}\). In the uncentred state the mark \(w\) has no current label. The label \(y\) represents the same actual vertex in both centre states.
+
+First we show that replacing \(y\) by \(a\) does not decrease weight. In an uncentred completion whose trace contains \(y\) but not \(a\), shift the chosen sites in \([2,j-2]\) one step right, delete \(y\), and add the first site. In a centred completion shift \([3,j-2]\) one step right, delete \(y\), and add the second site. An empty interval needs no shift. The shifted sites avoid adjacency to the added endpoint, and the shifted segment ends at most at \(j-1\), while any chosen unchanged site to the right of \(y\) was at least \(j+2\). Only currently unlabelled sites are shifted. With the source trace and centre state fixed, reverse the shift to recover the source, proving the desired inequality of weights.
+
+To use the criterion of Section~2, construct targets from the individual heavy-side completions, with the fixed neighbour \(R\) of each source trace as in that criterion. Both kinds of targets are uncentred, but they are distinguished by membership in \(w\).
+
+\paragraph{Uncentred sources.}
+Delete \(y\) to obtain \(D\). Insert an addable site \(v\) different from \(y,w\) and forbidden from carrying any label of \(R\setminus\{y\}\). There are at least \(2r+1\) addable sites before these exclusions. If \(L\ge4r-1\), this follows immediately from~\eqref{eq:addable} since \(|D|=r-1\). Otherwise every arm length is divisible by three, and \(y\) is addable back to \(D\), so the extra unit in Section~1 gives the same count. At most \(2+(r-1)\) choices are excluded. There are thus at least \(r\) choices per source. The target lacks \(w\), since the source contained its neighbour \(y\) and \(w\) is excluded as the inserted site. The target has at most \(r\) preimages: once \(v\) is specified, remove it and restore \(y\).
+
+\paragraph{Centred sources.}
+Delete \(o,y\). In the current arm shift all chosen sites of \([2,j-2]\) one step left. In every other arm of length at least three, replace its second site, if chosen, by its first site. If the second site of the current arm was chosen, it moves to the first site and retains the label \(a\); other shifted sites remain unlabelled. The shifted sites in the current arm end at most at \(j-3\) and any unchanged chosen site to the right of \(y\) was at least \(j+2\), so \(w\) can be added. If \(j=3\), the shift is empty: the selected third site had forbidden the second site, which is the unlabelled mark \(w\) in the target state. After adding \(w\) we have an independent \((r-1)\)-set \(D'\) in \(G\). It preserves all source labels except \(y\). Insert a further addable site \(v\) which carries no label of \(R\setminus\{y\}\). The site \(y\) is prohibited by \(w\), and \(w\) is itself unlabelled. The bounds~\eqref{eq:capacity} and~\eqref{eq:addable} give at least \(2r-(r-1)=r+1\) choices. Given the target and \(v\), remove \(v,w\), recover the current-arm shifted sites from the interval \([1,j-3]\) and shift them back, move all other first sites of long arms back to second sites, and restore \(y,o\). This uniquely determines the source, so a marked target has at most \(r-1\) preimages, because \(v\ne w\).
+
+All constructed traces satisfy~\eqref{eq:replacement}: the surviving part of the source is preserved, \(y\) is absent and every other label of \(R\) is avoided. Weight transformations by \(1/r\) in the uncentred-source case and \(1/(r-1)\) in the centred-source case. The disjoint target classes keep incoming weight at most one; the number of choices makes outgoing weight at least one. The erasure criterion applies, and iteration leaves only endpoint labels.
+
+\section{Erasing an endpoint: a coefficient inequality}
+
+At this stage and throughout the remaining erasures, an arm may keep both endpoint labels, one, or none. Fix a trace \(Q\); its retained labels either specify a chosen endpoint or forbid it, and erased labels impose no restriction. First consider the uncentred state. After fixing the chosen endpoints, remove them and their neighbours, and remove forbidden endpoints. The residual vertices in arm \(i\) form a path of length \(n_i\) in vertices. For a compatible trace, the centred state has \(\max(0,n_i-1)\) residual vertices on that arm. To see the left boundary when \(\ell_i\ge3\), note that an erased, forbidden or chosen left endpoint makes the residual interval start at \(1,2,3\) in the uncentred state, respectively, and at \(2,3,4\) in the centred state. The right restriction is the same. For an arm of length two, only the leaf can have a label, and imposing the centre deletes the first site. The length-one case is the same unless its leaf is chosen, which forbids the centre. The only other cause of incompatibility with the centre is that both labels of a length-three arm are chosen, since they then represent adjacent actual points. For a positive-weight trace the uncentred state itself never has conflicting chosen endpoints, as a length-three arm has nonadjacent first and last points.
+
+We can consequently count completions from a single auxiliary graph. It consists of the paths \(P_{n_i}\) and, when compatible, an extra vertex joined to the first vertex of each nonempty path. Without the extra vertex chosen, the residual choices are the uncentred completions; choosing it represents the centre and forbids precisely the redundant first vertex of each residual path. The endpoint labels fix \(|Q|\) actual points in either state, even though left labels may change their positions. Write \(c_j(Q)\) for the number of independent \(j\)-sets of this auxiliary graph, setting coefficients at negative ranks to zero. At rank \(r\), the trace weight is
+\[
+  W(Q)=c_{r-|Q|}(Q).
+\]
+
+\paragraph{Coefficient lemma.}
+Set \(B=\sum_i\lceil n_i/2\rceil\). For \(s\ge0\) with \(2s+2\le B\), one has \(c_{s+1}(Q)\ge c_s(Q)\).
+
+To prove the lemma, partition possible independent sets on each residual path by repeatedly testing its second vertex when at least two vertices remain. If the second vertex is not chosen, mark the first vertex free and continue from the third. If the second vertex is chosen, record it as fixed, forbid its first and existing third neighbours, and continue from the fourth. A final single vertex is free. Each resulting class on the union of the paths has \(f\) fixed vertices and \(t\) free vertices, which can individually be included or excluded. For a single path the inequality \(2f+t\ge\lceil n/2\rceil\) follows inductively: the former branch adds one free choice and shortens the path by two; the latter adds two units to \(2f\) and shortens it by at most three, lowering the ceiling by at most two. The inequality adds over the paths. The original first vertex of each nonempty path is either free or forbidden in each class, never fixed.
+
+If the extra vertex exists and \(t-b\) of the free vertices in the class are original first vertices, the generating polynomial of the class, including both centre choices, is
+\begin{equation}
+  x^f\big((1+x)^t+x(1+x)^b\big).
+  \label{eq:class}
+\end{equation}
+If it does not exist the class polynomial is \(x^f(1+x)^t\).
+Let \(u=s-f\). The inequalities imply \(t\ge2u+2\). When \(u<0\), the rank-\(s\) coefficient is zero and the next is nonnegative. When \(u=0\), the change in the first term is \(t-1\ge1\) and the extra-vertex term, if present, only adds to the next coefficient. For \(u\ge1\) the first term gains at least
+\[
+  \binom t{u+1}-\binom tu
+  =\frac{t-2u-1}{u+1}\binom tu
+  \ge \frac1{u+1}\binom{2u}u.
+\]
+If the second term loses, its loss is \(\binom b{u-1}-\binom bu>0\). This can occur only for \(u-1\le b\le2u-2\). When \(u=1\) it gives loss one, and the first term gains at least two since \(t\ge4\). For \(u\ge2\), put \(d=2u-1-b\ge1\). Decreasing the upper index of \(\binom{2u-1}{u-1}\) down to \(b\) multiplies the binomial coefficient at each step by at most \(u/(2u-1)\le2/3\), by the quotient \((j-u+1)/j\) for the step from \(j\) to \(j-1\). Thus
+\[
+ \binom b{u-1}-\binom bu
+   =\frac d u\binom b{u-1}
+   \le \frac{d(2/3)^d}{2u}\binom{2u}u
+   \le \frac1{2u}\binom{2u}u.
+\]
+Here \(d(2/3)^d\le1\) follows by checking \(d=1,2\), and the next term divided by the current one is, for \(d\ge2\), \((2/3)(1+1/d)\le1\). Since \(2u\ge u+1\), the first term compensates for the loss. Summation over the classes proves the lemma.
+
+Now let a trace \(P\) of positive weight contain the endpoint label \(y\) to be erased, with \(k=|P|\ge2\). Set \(Q=P\setminus\{y\}\); in the projection before erasure this specifies \(y\) as forbidden. If all retained endpoints are initially forbidden, the residual \(n_i\) is at least \(\ell_i-2\) on arms of length at least three, at least one on arms of length two, and at least zero on arms of length one. In all three cases this implies \(\lceil n_i/2\rceil\ge\lceil(\ell_i-1)/3\rceil\). Turning a forbidden labelled endpoint into a chosen one deletes at most its one additional neighbour from the residual path, and so lowers the contribution to \(B\) by at most one. Since \(Q\) chooses \(k-1\) endpoints, it has \(B\ge U-k+1\). For \(s=r-k\ge0\) we get
+\[
+ 2s+2=2r-2k+2\le U-2k+3\le U-k+1\le B.
+\]
+Delete from each completion of \(P\) the actual point corresponding to \(y\), leaving the centre state unchanged. This injects into rank-\((r-1)\) completions of \(Q\), since the centre state determines which point can be restored. The coefficient lemma now gives
+\begin{equation}
+  W(Q)=c_{s+1}(Q)\ge c_s(Q)\ge W(P).
+  \label{eq:delete}
+\end{equation}
+
+Whenever \(y\) has a nondecreasing replacement as in Section~2, apply~\eqref{eq:delete} on the heavier side of a conflict component. The singleton source \(\{y\}\) is ruled out by stability. For each remaining source trace \(P\), use all completions of \(P\setminus\{y\}\) as targets. Their traces are distinct for distinct sources and disjoint from the designated neighbour \(R\), since \(P\cap R=\{y\}\). The required number of targets follows directly from~\eqref{eq:delete}. This permits erasing \(y\).
+
+\section{Retaining a single common leaf}
+
+First erase each \(a_i\), using its own \(z_i\) as the nondecreasing replacement. In either fixed centre state both labels occupy opposite endpoints of the available path on that arm. Path reversal exchanges a chosen \(a_i\) and an unchosen \(z_i\) bijectively, with the other arms and centre state unchanged. It produces the required equal-weight replacement.
+
+Once only leaf labels remain, use the path independence polynomials
+\[
+ p_n(x)=\sum_{\substack{D\subseteq V(P_n)\\D\text{ independent}}}x^{|D|},
+ \qquad p_0=p_{-1}=1,\qquad
+ p_n=p_{n-1}+xp_{n-2}\quad(n\ge1).
+\]
+The index \(-1\) is a convenient convention for an empty residual segment. On an arm of \(n\) edges the local completion polynomials, with the fixed leaf's contribution omitted, are as follows:
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Condition of the leaf label & Centre absent & Centre present\\
+\midrule
+Retained and forbidden & \(p_{n-1}\) & \(p_{n-2}\)\\
+Retained and chosen, \(n\ge2\) & \(p_{n-2}\) & \(p_{n-3}\)\\
+Retained and chosen, \(n=1\) & \(1\) & \(0\)\\
+Erased & \(p_n\) & \(p_{n-1}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+These counts follow by removing the chosen leaf and its neighbour when the leaf is fixed as present, removing only the leaf if it is forbidden, and removing the first site whenever the centre is chosen.
+
+Consider two retained leaf labels on arms of lengths \(n<h\), fixing the statuses of all other leaf labels. Let \(A(x),C(x)\) be the products for the other arms in the uncentred and centred states, respectively. Their difference is coefficientwise nonnegative because \(p_j\) is coefficientwise nondecreasing for \(j\ge-1\), and the centred factor is zero if any other chosen leaf forbids the centre. Subtracting the local uncentred contribution for choosing the long leaf from that for choosing the short leaf gives
+\[
+ D(n,h)=p_{n-2}p_{h-1}-p_{n-1}p_{h-2}
+       =(-1)^{n-1}x^np_{h-n-2}.
+\]
+Indeed \(D(1,h)=xp_{h-3}\), and substituting the path recurrence gives \(D(n,h)=-xD(n-1,h-1)\) for \(n\ge2\). The corresponding centred difference, including a factor of \(x\) for the centre, equals \(-D(n,h)\). For \(n\ge2\) it is \(xD(n-1,h-1)\), and for \(n=1\) the short-leaf choice disallows the centre and yields \(-xp_{h-3}\). Thus the difference in the two combined completion polynomials is
+\begin{equation}
+   D(n,h)\big(A(x)-C(x)\big).
+   \label{eq:leaf}
+\end{equation}
+The two traces being compared have the same size, so their weights are the coefficients at the same degree \(r-|P|\). By~\eqref{eq:leaf}, a shorter odd arm is preferred to a longer arm, and a longer arm is preferred to a shorter even arm. Equal-length arms give equal weights, by symmetry. It follows that replacing any other leaf label by the chosen \(z\), whenever \(z\) is not already present, never decreases weight. Erase every other leaf label using Section~5.
+
+The only allowed nonempty trace is now \(\{z\}\), whose weight is exactly \(|\mathcal I_r(T;z)|\), because the surviving leaf label names the same vertex in both centre states. The maximum trace-family weight never fell during the reductions, so \(|\mathcal F|\le|\mathcal I_r(T;z)|\). Each vertex star is itself an intersecting family. Applying the same bound to every star proves the asserted equality with the largest star and completes the proof. \(\square\)
+\section*{Use of tools and licence}
+AI assisted exploration, formalization, and editing of the bilingual manuscript. The full graph theorem was checked with Lean 4.14.0, using only \texttt{Init} and \texttt{--trust=0}. The main declaration is \texttt{General.graph\_holroydTalbot}; the same development proves the existence of a suitable leaf, the maximum-star assertion, and the exact value of \(\mu(T)\). The axiom audit reports only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} for these four results. In the formal erasure argument, integer incidence counts replace the rational edge weights used above, and the heavier side is chosen over all nonisolated conflict vertices of a given colour instead of working component by component. These bookkeeping choices preserve the graph and rank hypotheses. Kernel verification is not external peer review. This paper is licensed under \licurl{}.
+
+\begin{thebibliography}{9}
+\bibitem{HT} F. C. Holroyd and J. Talbot, Graphs with the Erd\H{o}s--Ko--Rado property, \emph{Discrete Mathematics} 293 (2005), 165--176. \href{https://arxiv.org/abs/math/0307073}{arXiv:math/0307073}.
+\bibitem{FJT} C. Feghali, M. Johnson, and D. Thomas, Erd\H{o}s--Ko--Rado theorems for a family of trees, \emph{Discrete Applied Mathematics} 236 (2018), 464--471. \href{https://arxiv.org/abs/1506.07741}{arXiv:1506.07741}.
+\bibitem{HK} G. Hurlbert and V. Kamat, On intersecting families of independent sets in trees, \emph{Discrete Applied Mathematics} 321 (2022), 4--9. \href{https://doi.org/10.1016/j.dam.2022.06.028}{doi:10.1016/j.dam.2022.06.028}.
+\bibitem{FH} P. Frankl and G. Hurlbert, On the Holroyd--Talbot conjecture for sparse graphs, \emph{Discrete Mathematics} 347 (2024), 113742. \href{https://doi.org/10.1016/j.disc.2023.113742}{doi:10.1016/j.disc.2023.113742}.
+\bibitem{Survey} G. Hurlbert, A survey of the Holroyd--Talbot conjecture, \href{https://arxiv.org/abs/2501.16144v4}{arXiv:2501.16144v4} (2026), Section~6.
+\bibitem{GMMP} K. Gunderson, K. Meagher, J. Morris, and V. R. T. Pantangi, Hilton--Milner theorem for the $r$-independent sets in a union of cliques, \href{https://arxiv.org/abs/2511.18785}{arXiv:2511.18785} (2025).
+\bibitem{Uniform} thriller1982, The Holroyd--Talbot bound for spiders with equal arm lengths, \href{https://github.com/thriller1982/holroyd-talbot-uniform-spiders}{repository and proof}, 2026.
+\bibitem{Mixed} thriller1982, The Holroyd--Talbot bound for spiders with three- and four-edge arms, \href{https://github.com/thriller1982/holroyd-talbot-mixed-3-4}{repository and proof}, 2026.
+\end{thebibliography}
+\end{document}
