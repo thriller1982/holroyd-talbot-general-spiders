@@ -1,0 +1,73 @@
+version: "v0.4"
+project:
+  name: "The Holroyd–Talbot star bound for spiders of arbitrary arm lengths"
+  description: "For every finite spider with arbitrary positive integral arm lengths, a preferred leaf star is maximum among intersecting families of independent sets at every non-strict Holroyd–Talbot rank."
+  authors:
+    - name: "thriller1982"
+      github: "thriller1982"
+      orcid: "0009-0005-9968-512X"
+  license: "MIT"
+  responsible_maintainers:
+    - name: "thriller1982"
+      github: "thriller1982"
+      orcid: "0009-0005-9968-512X"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05C69", "05C05"]
+sources:
+  - title: "The Holroyd–Talbot star bound for spiders of arbitrary arm lengths"
+    authors: ["thriller1982"]
+    type: "original-proof"
+    relationship: "other"
+    location: "https://doi.org/10.5281/zenodo.24993414"
+    note: "The original proof for arbitrary positive arm lengths in the complete non-strict rank interval."
+  - title: "Graphs with the Erdős–Ko–Rado property"
+    authors: ["F. C. Holroyd", "J. Talbot"]
+    relationship: "background"
+    location: "https://arxiv.org/abs/math/0307073"
+  - title: "On intersecting families of independent sets in trees"
+    authors: ["Glenn Hurlbert", "Vikram Kamat"]
+    relationship: "background"
+    location: "https://doi.org/10.1016/j.dam.2022.06.028"
+    note: "Determines preferred leaf centres among all stars; the present theorem also bounds non-star intersecting families."
+  - title: "A Survey of the Holroyd–Talbot Conjecture"
+    authors: ["Glenn Hurlbert"]
+    relationship: "background"
+    location: "https://arxiv.org/abs/2501.16144v4"
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.24990006"
+    relationship: "builds-on"
+    note: "Equal-arm antecedent and reusable finite counting machinery; arbitrary unequal lengths require new weighted comparisons."
+status:
+  scope: "Every finite spider with at least one arm of arbitrary positive integral length; every 1 ≤ r ≤ floor(mu/2); every preferred terminal leaf, with ties allowed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "OpenAI"
+      tool_setup: "AI-assisted exploration, formalization, and proof checking with Lean."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based; not tracked separately"
+        hardware: "Windows local verification and GitHub Actions preflight"
+      prompting_notes: "Preserve actual graph definitions, exact rank and leaf conditions, and standard axioms only."
+  spend_usd: "not tracked separately"
+  notes: "AI assistance was used for proof exploration, formalization, audits and editing. The public author approved the scope and publication."
+fidelity:
+  divergences: "The comparator wrapper represents enumerations as plain lists. Lean proves equality with the released vertex and vertex-set lists, independent-set ranks, valid interval, arbitrary-family counts and each leaf star; the mathematical statement is unchanged."
+review:
+  status: "self-assessed"
+  reviewers: ["thriller1982"]
+  notes: "The companion release documents Windows clean builds, finite-instance checks and the literature audit. No external peer review is claimed."
+alignment:
+  namespace: "General.Palomar"
+  statements:
+    - source: "Arbitrary-arm paper, main theorem"
+      lean: "General.Palomar.graph_holroydTalbot"
+      module: "Solution"
+      status: "proved"
+      note: "The wrapper invokes the exact audited graph theorem, with no additional rank, arm-length, parity or family restrictions beyond the stated preferred-leaf rule."
+acknowledgements: "Thanks to the cited authors, the Lean community and developers of the public verification tools."

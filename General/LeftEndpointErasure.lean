@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.EndpointErasure
-import General.MaskSchedule
+public import General.EndpointErasure
+public import General.MaskSchedule
+
+@[expose] public section
 
 namespace General.LeftEndpointErasure
 

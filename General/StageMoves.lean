@@ -1,7 +1,11 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.ArmMoves
-import General.Projection
-import General.CompletionCapacity
+public import General.ArmMoves
+public import General.Projection
+public import General.CompletionCapacity
+
+@[expose] public section
 
 namespace General.StageMoves
 

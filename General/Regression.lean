@@ -1,11 +1,15 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.Rank
+public import General.Rank
+
+@[expose] public section
 
 namespace General.Regression
 
 open PairSeat PathFacts
 
-private def profile (a b c : Nat) (i : Fin 3) : Nat :=
+def profile (a b c : Nat) (i : Fin 3) : Nat :=
   if i = 0 then a else if i = 1 then b else c
 
 /-- Unequal arm lengths, all even; the last arm is longest. -/

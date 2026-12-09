@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.GraphCounts
-import General.Binomial
+public import General.GraphCounts
+public import General.Binomial
+
+@[expose] public section
 
 namespace General.ForestRecurrence
 
@@ -57,7 +61,7 @@ private theorem pathMoment_last (n : Nat) (b : Bool) (f : Nat → Nat) :
     intro A
     simp only [S, T, List.mem_map, mem_select, Listing.full, true_and, en]
     rw [← requirements_last n b A, valid_arm_iff (by omega : 0 < n + 1) hl]
-    simp [hc]
+    simp [hc] <;> rfl
   change total T _ = total S _
   rw [← total_perm hp, total_map]
   apply total_congr_on
@@ -372,7 +376,8 @@ private theorem forestMoment_marked {m : Nat} (w : Fin m → Nat) (center : Bool
       forestMoment (fun i => if center then w i - 1 else w i) f := by
   induction m generalizing f with
   | zero =>
-    rw [forestMoment_zero, forestMoment_zero]
+    change forestMoment (m := 0) _ f = forestMoment (m := 0) _ f
+    exact (forestMoment_zero _ _).trans (forestMoment_zero _ _).symm
   | succ m ih =>
     rw [indices, List.map_cons, List.map_map, forestMoment_succ, forestMoment_succ]
     change pathMoment (if center && true then w 0 - 1 else w 0)

@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.CompletionCapacity
-import General.GraphCounts
+public import General.CompletionCapacity
+public import General.GraphCounts
+
+@[expose] public section
 
 namespace General.EndpointBudget
 

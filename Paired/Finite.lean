@@ -1,6 +1,10 @@
+module
+
 /- Paired-seat lemmas adapted from holroyd-talbot-depth3 (MIT), thriller1982.
    These auxiliary labels are not vertices of the depth-four spider. -/
-import Init
+public import Init
+
+@[expose] public section
 
 namespace PairSeat
 

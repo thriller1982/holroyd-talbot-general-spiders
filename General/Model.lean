@@ -1,9 +1,13 @@
+module
+
 /-
 SPDX-License-Identifier: MIT
 General spider graph, with one common centre and arbitrarily long arms.
 The arm indices have depth k + 1, so k = 0 is adjacent to the centre.
 -/
-import Paired.Enumeration
+public import Paired.Enumeration
+
+@[expose] public section
 
 namespace General
 

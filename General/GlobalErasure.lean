@@ -1,7 +1,11 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.MaskSchedule
-import General.CentreErasure
-import General.InternalErasure
+public import General.MaskSchedule
+public import General.CentreErasure
+public import General.InternalErasure
+
+@[expose] public section
 
 namespace General.GlobalErasure
 

@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.EndpointLabels
-import General.StageMoves
+public import General.EndpointLabels
+public import General.StageMoves
+
+@[expose] public section
 
 namespace General.MaskSchedule
 

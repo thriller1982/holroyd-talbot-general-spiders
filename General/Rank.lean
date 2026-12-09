@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.Model
-import General.PathFacts
+public import General.Model
+public import General.PathFacts
+
+@[expose] public section
 
 namespace General
 open PairSeat PathFacts
@@ -86,7 +90,9 @@ private theorem with_centre_lower {n : Fin m → Nat} {A : VertexSet (fun i => n
     rw [path_count_split]
     simpa [indicator, h0] using h
   have h := total_mono (xs := indices m) (fun i _ => hl i)
-  simpa [centreRank, indicator, ho, armPredicate] using Nat.add_le_add_left h 1
+  change centreRank (fun i => n i + 1) ≤ indicator (Has A .centre) +
+    total (indices m) (fun i => count (indices (n i + 1)) (armPredicate A i))
+  simpa [centreRank, indicator, ho] using Nat.add_le_add_left h 1
 
 private theorem without_centre_lower {n : Fin m → Nat} {A : VertexSet (fun i => n i + 1)}
     (hi : Independent A) (hd : Dominating A) (ho : ¬ Has A .centre) :
@@ -110,7 +116,10 @@ private theorem without_centre_lower {n : Fin m → Nat} {A : VertexSet (fun i =
   rw [total_add, total_scale] at ht
   change _ + count (indices m) (fun i => i = special) * extra ≤ _ at ht
   rw [count_once (nodup_indices _) (mem_indices special), Nat.one_mul] at ht
-  simpa [card_arm_split, indicator, ho, offRank, extra, armPredicate] using ht
+  rw [card_arm_split]
+  change offRank (fun i => n i + 1) ≤ indicator (Has A .centre) +
+    total (indices m) (fun i => count (indices (n i + 1)) (armPredicate A i))
+  simpa [indicator, ho, offRank, extra] using ht
 
 noncomputable def spiderOfPaths {ell : Fin m → Nat} (centre : Prop)
     (s : (i : Fin m) → Fin (ell i) → Prop) : VertexSet ell :=

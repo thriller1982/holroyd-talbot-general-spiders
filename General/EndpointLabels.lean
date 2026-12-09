@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.GraphCounts
-import General.Projection
+public import General.GraphCounts
+public import General.Projection
+
+@[expose] public section
 
 namespace General.EndpointLabels
 

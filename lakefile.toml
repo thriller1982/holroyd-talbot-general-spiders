@@ -1,0 +1,19 @@
+name = "HolroydTalbotGeneralSpiders"
+version = "1.0.0"
+defaultTargets = ["Solution"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "General"
+globs = ["General.+"]
+
+[[lean_lib]]
+name = "Paired"
+globs = ["Paired.+"]

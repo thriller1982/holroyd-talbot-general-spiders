@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.Theorem
-import General.Regression
+public import General.Theorem
+public import General.Regression
+
+@[expose] public section
 
 #print axioms General.graph_holroydTalbot
 #print axioms General.graph_holroydTalbot_exists

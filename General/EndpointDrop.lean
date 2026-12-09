@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.Projection
-import General.ArmMoves
+public import General.Projection
+public import General.ArmMoves
+
+@[expose] public section
 
 namespace General.EndpointDrop
 
@@ -116,7 +120,7 @@ theorem completion_inject_drop {r : Nat} {aligned : Fin m → Bool} {mask P : Ve
       (drop_actual_project hy hd).trans (congrArg (fun Q => Projection.drop Q y) hp)⟩
   rw [WeightedErasure.completionWeight, WeightedErasure.completionWeight, count_length, count_length]
   change S.length ≤ T.length
-  rw [← List.length_map S f]
+  rw [← List.length_map f]
   exact length_le_of_subset (nodup_map_on f (nodup_select (objectList_nodup _ _) _) hinj)
     (fun B hB => by obtain ⟨A,hA,rfl⟩ := List.mem_map.mp hB; exact hmap A hA)
 

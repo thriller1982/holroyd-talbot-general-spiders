@@ -1,6 +1,10 @@
+module
+
 /- Paired-seat lemmas adapted from holroyd-talbot-depth3 (MIT), thriller1982.
    These auxiliary labels are not vertices of the depth-four spider. -/
-import Paired.Finite
+public import Paired.Finite
+
+@[expose] public section
 
 namespace PairSeat
 
@@ -15,7 +19,7 @@ noncomputable def select (xs : List α) (p : α → Prop) : List α := by
   classical simp [select]
 
 theorem nodup_select {xs : List α} (hd : xs.Nodup) (p : α → Prop) : (select xs p).Nodup := by
-  classical exact (List.filter_sublist xs).nodup hd
+  classical exact List.filter_sublist.nodup hd
 
 theorem select_cons (a : α) (xs : List α) (p : α → Prop) :
     select (a :: xs) p = @ite _ (p a) (Classical.propDecidable _) (a :: select xs p) (select xs p) := by
@@ -149,6 +153,7 @@ theorem sample_bound {G : List γ} {T : List τ} {O : List α} (hO : O.Nodup)
     have hm := Nat.mul_le_mul_right O.length hle
     rw [hcollapse] at hm
     apply Nat.le_of_mul_le_mul_left (c := G.length) _ hG
-    simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hm
+    change G.length * (T.length * count O p) ≤ G.length * (k * O.length)
+    simpa only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hm
 
 end PairSeat

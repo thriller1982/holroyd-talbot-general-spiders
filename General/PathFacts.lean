@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT. Path domination primitives from the uniform-spiders release, thriller1982 (2026). -/
-import Paired.Counting
-import General.Budget
+public import Paired.Counting
+public import General.Budget
+
+@[expose] public section
 
 namespace General.PathFacts
 open PairSeat
@@ -301,7 +305,8 @@ theorem pathCovered_le_three {n : Nat} (s : Fin n → Prop) :
       by_cases h : pathCovered s u
       · obtain ⟨v, hv, hc⟩ := h
         have h1 := one_le_count_of_mem (mem_select.mpr ⟨mem_indices v, hv⟩) hc
-        simpa [indicator, show pathCovered s u from ⟨v, hv, hc⟩] using h1
+        change indicator (pathCovered s u) ≤ count xs (closePath u)
+        simpa only [indicator, if_pos (show pathCovered s u from ⟨v, hv, hc⟩)] using h1
       · simp [indicator, h]
     _ = total xs (fun v => count (indices n) (fun u => closePath u v)) :=
       total_comm _ _ _
@@ -356,9 +361,10 @@ theorem forest_addables_divisible {m : Nat} (ell : Fin m → Nat) (s : ∀ i, Fi
     intro j _
     simpa only [Nat.mul_comm] using path_addables (s j)
   have hstrict : Budget.armCapacity (ell i) < addableCount (s i) + count (indices (ell i)) (s i) * 2 := by
-    simpa only [Nat.mul_comm] using path_addables_divisible (s i) hmod hy
+    have hi := path_addables_divisible (s i) hmod hy
+    omega
   have h := total_lt hpoint ⟨i, mem_indices i, hstrict⟩
   rw [total_add, total_scale] at h
-  simpa only [Nat.mul_comm] using h
+  omega
 
 end General.PathFacts

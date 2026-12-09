@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.Rank
-import General.Budget
+public import General.Rank
+public import General.Budget
+
+@[expose] public section
 
 namespace General
 

@@ -1,5 +1,9 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Init
+public import Init
+
+@[expose] public section
 
 /-!
 Pascal slopes give the coefficient comparison for a Boolean cube together with
@@ -57,7 +61,7 @@ theorem choose_reflect {n k : Nat} (h : k ≤ n) : choose n (n - k) = choose n k
         rw [h1, choose_pascal, h2, ih hk', ih (by omega : k ≤ n), choose_pascal]
         omega
 
-private def prev (n : Nat) : Nat → Nat
+def prev (n : Nat) : Nat → Nat
   | 0 => 0
   | k + 1 => choose n k
 
@@ -533,7 +537,7 @@ def markedForestClasses : List (Bool × Nat) → List CubeClass
   | [] => [CubeClass.empty]
   | (marked, n) :: ns => joinClasses (pathClasses marked n) (markedForestClasses ns)
 
-private def forestSlots (ns : List (Bool × Nat)) : Nat :=
+def forestSlots (ns : List (Bool × Nat)) : Nat :=
   (ns.map (fun p => p.2 + 1)).sum
 
 def splitForestCoeff (ns : List (Bool × Nat)) (center : Bool) (k : Nat) : Nat :=

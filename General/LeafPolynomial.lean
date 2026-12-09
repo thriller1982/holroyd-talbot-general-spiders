@@ -1,5 +1,9 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Init
+public import Init
+
+@[expose] public section
 
 namespace General.LeafPolynomial
 

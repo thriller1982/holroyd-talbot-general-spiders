@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.MainAssembly
-import General.GraphLeafWeights
+public import General.MainAssembly
+public import General.GraphLeafWeights
+
+@[expose] public section
 
 namespace General
 

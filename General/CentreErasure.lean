@@ -1,7 +1,11 @@
+module
+
 
 /- SPDX-License-Identifier: MIT -/
-import General.CandidateReplacement
-import General.StageMoves
+public import General.CandidateReplacement
+public import General.StageMoves
+
+@[expose] public section
 
 namespace General.CentreErasure
 
@@ -35,7 +39,7 @@ theorem centre_swap_weight {r : Nat} {mask P : VertexSet ell} {aligned : Fin m �
   have hv : (.arm i k : Vertex ell) ≠ .centre := by intro h; cases h
   rw [completionWeight, completionWeight, count_length, count_length]
   change L.length ≤ _
-  rw [← List.length_map L f]
+  rw [← List.length_map f]
   apply length_le_of_subset (nodup_map_on f hn ?_)
   · intro T hT
     obtain ⟨A,hA,rfl⟩ := List.mem_map.mp hT

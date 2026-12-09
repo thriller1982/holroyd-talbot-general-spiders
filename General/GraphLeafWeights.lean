@@ -1,11 +1,15 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
 /-
 Finite convolution argument adapted from thriller1982's MIT
 Uniform/LeafFormula.lean; now independently indexed arm lengths.
 -/
-import General.GraphCounts
-import General.WeightedErasure
-import General.LeafPolynomial
+public import General.GraphCounts
+public import General.WeightedErasure
+public import General.LeafPolynomial
+
+@[expose] public section
 
 namespace General.GraphLeafWeights
 open PairSeat GraphCounts PathFacts
@@ -557,10 +561,10 @@ theorem bring_two (u v : Fin (m+2)) (h : u ≠ v) :
 
 open LeafPolynomial (centreDiff determinant minus)
 
-private def pairOff (a b : Nat) (takeShort : Bool) : Poly :=
+def pairOff (a b : Nat) (takeShort : Bool) : Poly :=
   if takeShort then conv (path a) (path (b+1)) else conv (path (a+1)) (path b)
 
-private def pairOn (a b : Nat) (takeShort : Bool) : Poly :=
+def pairOn (a b : Nat) (takeShort : Bool) : Poly :=
   if takeShort then
     if a = 0 then fun _ => 0 else conv (path (a-1)) (path b)
   else
@@ -621,7 +625,7 @@ private theorem pairOn_equal (a : Nat) : pairOn a a false = pairOn a a true := b
   · simp [ha]
   · simpa [ha] using LeafPolynomial.conv_comm (path a) (path (a-1)) k
 
-private def leafOptions (takeShort : Bool) (R : Fin m → Option Bool) :
+def leafOptions (takeShort : Bool) (R : Fin m → Option Bool) :
     Fin (m+2) → Option Bool := Fin.cases (some takeShort) (Fin.cases (some (!takeShort)) R)
 
 @[simp] private theorem leafOptions_zero (takeShort : Bool) (R : Fin m → Option Bool) :
@@ -635,7 +639,7 @@ private def leafOptions (takeShort : Bool) (R : Fin m → Option Bool) :
 @[simp] private theorem leafOptions_rest (takeShort : Bool) (R : Fin m → Option Bool)
     (i : Fin m) : leafOptions takeShort R i.succ.succ = R i := by simp [leafOptions]
 
-private def restWidth (ell : Fin (m+2) → Nat) (R : Fin m → Option Bool) (on : Bool)
+def restWidth (ell : Fin (m+2) → Nat) (R : Fin m → Option Bool) (on : Bool)
     (i : Fin m) : Nat := width (ell i.succ.succ) on none (R i)
 
 noncomputable def offRest (ell : Fin (m+2) → Nat) (R : Fin m → Option Bool) : Poly :=
@@ -929,10 +933,10 @@ theorem actualLeafWeight_sign' (ell : Fin (m+2) → Nat) (R S : Fin (m+2) → Op
   let w := fun i => ell (e.f i)
   let T (i : Fin m) := R (e.f i.succ.succ)
   have heR : (fun i => R (e.f i)) = leafOptions true T := eq_leafOptions _ true
-    (by simpa only [he0] using hR.1) (by simpa only [he1] using hR.2)
+    (by simpa only [he0] using hR.1) (by change R (e.f (Fin.succ 0)) = some false; rw [he1]; exact hR.2)
   have heS : (fun i => S (e.f i)) = leafOptions false T := by
     rw [eq_leafOptions (fun i => S (e.f i)) false (by simpa only [he0] using hS.1)
-      (by simpa only [he1] using hS.2)]
+      (by change S (e.f (Fin.succ 0)) = some true; rw [he1]; exact hS.2)]
     apply congrArg (leafOptions false)
     funext j
     apply (hrest _ ?_ ?_).symm

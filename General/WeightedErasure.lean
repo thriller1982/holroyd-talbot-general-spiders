@@ -1,3 +1,5 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
 /-
 Finite shifts, weighted trace optimizers, and counting transfers.
@@ -5,7 +7,9 @@ Adapted from thriller1982's holroyd-talbot-uniform-spiders (MIT, 2026),
 Uniform/Erasure.lean and Uniform/Capacity.lean, with earlier shift lemmas
 from holroyd-talbot-depth5 (MIT). No uniform-arm assumption is used here.
 -/
-import Paired.Enumeration
+public import Paired.Enumeration
+
+@[expose] public section
 
 namespace General.WeightedErasure
 open PairSeat
@@ -511,7 +515,8 @@ theorem exchange_from_completed_objects (V : Listing β) (objects targets : List
       (fun c hc => by
         have hca : c = a := by simpa using hc
         exact hca.symm ▸ hm)
-    simpa using h
+    change 1 ≤ _ at h
+    omega
 
 /-- The completion count after erasing labels is the sum of the old
     completion counts over exactly the traces having that erased image. -/

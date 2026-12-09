@@ -1,8 +1,12 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.InitialGraph
-import General.GlobalErasure
-import General.LeafMaskErasure
-import General.RankOne
+public import General.InitialGraph
+public import General.GlobalErasure
+public import General.LeafMaskErasure
+public import General.RankOne
+
+@[expose] public section
 
 namespace General.MainAssembly
 
@@ -65,7 +69,8 @@ theorem graph_bound_from_leaf_exchange {r : Nat} (hm : 0 < m)
     simpa [path] using comp
   have init : ∀ A B, A ∈ G → B ∈ G → Intersect (path 0 A) (path 0 B) := by
     intro A B ha hb
-    simpa [path] using hGi A ha B hb
+    obtain ⟨v,hv,hv'⟩ := hGi A ha B hb
+    exact ⟨v,by simpa [path] using hv,by simpa [path] using hv'⟩
   have last : ∀ A ∈ objectList ell r, ∀ v, Has (path 1 A) v ↔ v = leaf i (hl i) ∧ Has A (leaf i (hl i)) := by
     intro A _ v
     simpa [path] using terminal_projection T (fun _ => true) A i (hl i) hT v

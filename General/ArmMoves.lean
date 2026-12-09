@@ -1,5 +1,9 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.Model
+public import General.Model
+
+@[expose] public section
 
 namespace General.ArmMoves
 
@@ -380,7 +384,8 @@ theorem slideRight_trace_endpoint {i : Fin m} {a : Nat} {b : Fin (ell i)}
     change Vertex.arm i ((inArm i (segment a b hab) i).f b) = _
     rw [inArm_same]
     exact congrArg (Vertex.arm i) (Fin.ext (by change rightNat a b.val b.val = a; simp [rightNat]))
-  simpa only [he] using (has_push e A (.arm i b)).mpr hb
+  change Has (push e A) (.arm i _)
+  exact he ▸ (has_push e A (.arm i b)).mpr hb
 
 /-- For the marked transform, use the inverse segment rotation on the
 chosen arm and the usual centre-state translation on every other arm. -/

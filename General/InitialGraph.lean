@@ -1,7 +1,11 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.ArmMoves
-import General.InitialCompression
-import General.Projection
+public import General.ArmMoves
+public import General.InitialCompression
+public import General.Projection
+
+@[expose] public section
 
 namespace General.InitialGraph
 
@@ -335,7 +339,7 @@ theorem align_arm {r : Nat} {F : List (VertexSet ell)} {a : Fin m → Bool}
       rw [imageAt, if_pos hm]
       exact (newD (move A) false ((centreMove A).trans hc)).mpr
         ((Projection.has_swapLabel _ _ _ _).mpr (.inl rfl))
-  refine ⟨shift F eligible move, shift_nodup hn ?_, List.length_map _ _, shift_valid hF rankMove, ?_⟩
+  refine ⟨shift F eligible move, shift_nodup hn ?_, List.length_map _, shift_valid hF rankMove, ?_⟩
   · intro A B heA heB eq
     exact Projection.swapLabel_inj (Ne.symm nds) heA.2 heB.2 eq
   · exact align_meets on eligible move src dst hIntersect
@@ -373,7 +377,7 @@ theorem align_remaining {r : Nat} (remaining : List (Fin m)) (hN : remaining.Nod
     have ha : a = fun _ => true := by
       funext i
       cases he : a i
-      · exact False.elim (List.not_mem_nil i ((hr i).mp he))
+      · exact False.elim (List.not_mem_nil ((hr i).mp he))
       · rfl
     subst a
     exact ⟨F,hn,rfl,hF,hm⟩

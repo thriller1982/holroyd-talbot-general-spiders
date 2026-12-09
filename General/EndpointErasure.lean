@@ -1,9 +1,13 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.EndpointLabels
-import General.EndpointDrop
-import General.EndpointBudget
-import General.ForestRecurrence
-import General.CandidateReplacement
+public import General.EndpointLabels
+public import General.EndpointDrop
+public import General.EndpointBudget
+public import General.ForestRecurrence
+public import General.CandidateReplacement
+
+@[expose] public section
 
 namespace General.EndpointErasure
 
@@ -34,7 +38,7 @@ theorem completionWeight_exact {mask P : VertexSet ell} (hl : ∀ i, 0 < ell i)
     chosenCount_eq_card hl hm hp]
   rw [if_pos (show (∀ i, Compatible (ell i) false (leftChoice mask P i)
       (rightChoice hl mask P i)) ∧ first false + card P ≤ r from ⟨hoff,by simpa only [first,Nat.zero_add] using hc⟩)]
-  simp only [first, Nat.zero_add, independentPathForestCount_eq_forestCard]
+  simp only [show first false = 0 from rfl, Nat.zero_add, independentPathForestCount_eq_forestCard]
   unfold centerCard canUseCentre
   by_cases h : ∀ i, Compatible (ell i) true (leftChoice mask P i) (rightChoice hl mask P i)
   · have hb : (by classical exact decide (∀ i, Compatible (ell i) true
@@ -44,20 +48,28 @@ theorem completionWeight_exact {mask P : VertexSet ell} (hl : ∀ i, 0 < ell i)
     cases he : r-card P with
     | zero =>
       have hn : ¬ ((∀ i, Compatible (ell i) true (leftChoice mask P i) (rightChoice hl mask P i)) ∧
-          1 + card P ≤ r) := by omega
+          first true + card P ≤ r) := by
+        intro hh
+        have hR := hh.2
+        change 1 + card P ≤ r at hR
+        omega
       rw [if_neg hn]
       rfl
     | succ k =>
-      have hR : 1 + card P ≤ r := by omega
+      have hR : first true + card P ≤ r := by
+        change 1 + card P ≤ r
+        omega
       rw [if_pos ⟨h,hR⟩, hw]
-      have hs : r-(1+card P) = k := by omega
+      have hs : r-(first true+card P) = k := by
+        change r-(1+card P) = k
+        omega
       rw [hs]
       rfl
   · have hb : (by classical exact decide (∀ i, Compatible (ell i) true
         (leftChoice mask P i) (rightChoice hl mask P i)) : Bool) = false := by simp [h]
     rw [hb]
     have hn : ¬ ((∀ i, Compatible (ell i) true (leftChoice mask P i) (rightChoice hl mask P i)) ∧
-          1 + card P ≤ r) := fun hh => h hh.1
+          first true + card P ≤ r) := fun hh => h hh.1
     rw [if_neg hn]
     rfl
 

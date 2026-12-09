@@ -1,5 +1,9 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.Model
+public import General.Model
+
+@[expose] public section
 
 namespace General
 

@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.Model
-import General.WeightedErasure
+public import General.Model
+public import General.WeightedErasure
+
+@[expose] public section
 
 namespace General.Projection
 

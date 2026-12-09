@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.Model
-import General.PathFacts
+public import General.Model
+public import General.PathFacts
+
+@[expose] public section
 
 namespace General.GraphCounts
 
@@ -352,7 +356,7 @@ theorem count_extend {n : Nat} {on : Bool} {left right : Option Bool}
       apply perm_of_mem_iff (nodup_select (nodup_indices _) _)
         (nodup_map_on _ (nodup_select (nodup_indices _) _) (fun a _ b _ he => position_inj he))
       intro k
-      simp only [List.mem_map, mem_select, mem_indices, true_and]
+      simp only [List.mem_map, mem_select, mem_indices, true_and, f]
     simpa only [List.length_map] using hp.length_eq
   · intro k _ h
     obtain ⟨hf, j, hj, rfl⟩ := h
@@ -676,11 +680,11 @@ theorem fixedFibreCount_swap_endpoints {on : Bool} {left right : Fin m → Optio
     · simpa [replaceArm, h] using ha i
   · constructor <;> intro H i <;> by_cases he : i = j
     · subst i
-      simpa only [replaceArm, if_pos rfl] using (compatible_swap hj (left j) (right j)).mp (H j)
+      simpa [replaceArm] using (compatible_swap hj (left j) (right j)).mp (H j)
     · simpa only [replaceArm, if_neg he] using H i
     · subst i
       apply (compatible_swap hj (left j) (right j)).mpr
-      simpa only [replaceArm, if_pos rfl] using H j
+      simpa [replaceArm] using H j
     · simpa only [replaceArm, if_neg he] using H i
   · intro i
     by_cases h : i = j

@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.StageMoves
-import General.CandidateReplacement
+public import General.StageMoves
+public import General.CandidateReplacement
+
+@[expose] public section
 
 namespace General.InternalErasure
 
@@ -46,7 +50,7 @@ theorem internal_mass {r : Nat} {mask P : VertexSet ell} {aligned : Fin m → Bo
     swapLabel P (.arm i k) (firstLabel i (by have := k.isLt; omega)))
   rw [completionWeight, completionWeight, count_length, count_length]
   change L.length ≤ U.length
-  rw [← List.length_map L f]
+  rw [← List.length_map f]
   apply length_le_of_subset (nodup_map_on f (nodup_select (objectList_nodup ell r) _)
     (fun _ _ _ _ he => rightStage_injective i k hk he))
   intro B hB

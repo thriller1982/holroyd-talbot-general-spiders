@@ -1,6 +1,10 @@
+module
+
 
 /- SPDX-License-Identifier: MIT -/
-import General.WeightedErasure
+public import General.WeightedErasure
+
+@[expose] public section
 
 namespace General.InitialCompression
 
@@ -106,7 +110,7 @@ theorem stabilize_all {α ν ι : Type} (indices : List ι)
         Classical.byContradiction fun hi => h ⟨i,him,hi⟩)
     obtain ⟨i,him,hi⟩ := ex
     let U := shift L (eligible i) (move i)
-    have hl : U.length = L.length := List.length_map _ _
+    have hl : U.length = L.length := List.length_map _
     have hvalid : ∀ A ∈ U, valid A :=
       shift_valid hg.2.2.1 (fun A hA ha => hv i him A (hg.2.2.1 A hA) ha)
     have hm : MeetsOn U has := shift_intersects (src i) (dst i) hg.2.2.2

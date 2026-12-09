@@ -1,7 +1,11 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import General.CompletionCapacity
-import General.Projection
-import General.ArmMoves
+public import General.CompletionCapacity
+public import General.Projection
+public import General.ArmMoves
+
+@[expose] public section
 
 namespace General.Replacement
 
@@ -126,7 +130,7 @@ def edgeByChoice (base bad : VertexSet ell) (bans : List (Vertex ell))
 theorem row_of_choices (objects : List (VertexSet ell)) (D bad : VertexSet ell)
     (bans : List (Vertex ell)) (hvalid : ∀ v ∈ choices D bad bans, insert D v ∈ objects) :
     (choices D bad bans).length ≤ count objects (edgeByChoice D bad bans) := by
-  rw [count_length, ← List.length_map (choices D bad bans) (insert D)]
+  rw [count_length, ← List.length_map (insert D)]
   apply length_le_of_subset (nodup_map_on (insert D) (choices_nodup D bad bans)
     (fun u hu v hv h => choice_insert_inj hu hv h))
   intro B hB
@@ -163,7 +167,7 @@ theorem column_of_choices (sources : List (VertexSet ell)) (hs : sources.Nodup)
   rw [count_length]
   change L.length ≤ charge.length
   have nL : L.Nodup := nodup_select hs _
-  rw [← (show L.attach.length = L.length from List.length_attach), ← List.length_map L.attach pick]
+  rw [← (show L.attach.length = L.length from List.length_attach), ← List.length_map pick]
   apply length_le_of_subset (nodup_map_on pick (nodup_attach nL) (fun a _ b _ hab => pick_inj a b hab))
   intro v hv
   obtain ⟨A,_,rfl⟩ := List.mem_map.mp hv
